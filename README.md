@@ -93,4 +93,11 @@ server/
 
 ## Client
 
-The React client expects this server at `http://localhost:5000`. CORS is configured for `http://localhost:3000`.
+The React client expects this server at `http://localhost:5000` during local development.
+
+CORS allows:
+
+```text
+http://localhost:3000
+https://fake-news-aivideo-cv-detector.vercel.app
+```

@@ -21,7 +21,18 @@ const analyzeLimiter = rateLimit({
   message: { error: 'Too many analysis requests per minute. Please wait.' }
 })
 
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }))
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://fake-news-aivideo-cv-detector.vercel.app'
+]
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true)
+    return callback(new Error('Not allowed by CORS'))
+  },
+  credentials: true
+}))
 app.use(express.json({ limit: '10mb' }))
 app.use(limiter)
 
